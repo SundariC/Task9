@@ -1,0 +1,120 @@
+//users insert
+db.users.insertMany([
+  { name: "Alice",   email: "alice@example.com",   batch: 50 },
+  { name: "Bob",     email: "bob@example.com",     batch: 50 },
+  { name: "Carol",   email: "carol@example.com",   batch: 51 },
+  { name: "David",   email: "david@example.com",   batch: 52 }
+]);
+
+Output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69243dc7f03ba3bdcdda2867'),
+    '1': ObjectId('69243dc7f03ba3bdcdda2868'),
+    '2': ObjectId('69243dc7f03ba3bdcdda2869'),
+    '3': ObjectId('69243dc7f03ba3bdcdda286a')
+  }
+}
+
+//mentors insert
+db.mentors.insertMany([
+  { name: "Bruce",   email: "Bruce@example.com" },
+  { name: "Ed",   email: "Ed@example.com" }
+]);
+
+Output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69243e2bf03ba3bdcdda286b'),
+    '1': ObjectId('69243e2bf03ba3bdcdda286c')
+  }
+}
+
+//topics insert
+db.topics.insertMany([
+  { topicName: "HTML Basics",             topicDate: ISODate("2020-10-05"), mentorId:ObjectId('69243e2bf03ba3bdcdda286b')},
+  { topicName: "JavaScript Fundamentals",  topicDate: ISODate("2020-10-15"), mentorId:ObjectId('69243e2bf03ba3bdcdda286c')},
+  { topicName: "React Introduction",       topicDate: ISODate("2020-11-01"), mentorId:ObjectId('69243e2bf03ba3bdcdda286b')}
+]);
+
+Output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69243e8cf03ba3bdcdda286d'),
+    '1': ObjectId('69243e8cf03ba3bdcdda286e'),
+    '2': ObjectId('69243e8cf03ba3bdcdda286f')
+  }
+}
+
+//tasks insert
+db.tasks.insertMany([
+  { topicId:ObjectId('69243e8cf03ba3bdcdda286d'), description: "HTML Task batch 50",         batch: 50 },
+  { topicId: ObjectId('69243e8cf03ba3bdcdda286e'), description: "JS Task batch 50",           batch: 50 },
+  { topicId: ObjectId('69243e8cf03ba3bdcdda286f'), description: "Additional JS Task batch 51",batch: 51 }
+]);
+
+Output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69243ed9f03ba3bdcdda2870'),
+    '1': ObjectId('69243ed9f03ba3bdcdda2871'),
+    '2': ObjectId('69243ed9f03ba3bdcdda2872')
+  }
+}
+
+//attendance insert
+db.attendance.insertMany([
+  { userId: ObjectId('69243dc7f03ba3bdcdda2867'), topicId: ObjectId('69243e8cf03ba3bdcdda286e'), attended: true,  taskSubmitted: true,  date: ISODate("2020-10-05") },
+  { userId: ObjectId('69243dc7f03ba3bdcdda2868'), topicId: ObjectId('69243e8cf03ba3bdcdda286e'), attended: false, taskSubmitted: false, date: ISODate("2020-10-05") },
+  { userId: ObjectId('69243dc7f03ba3bdcdda2869'), topicId: ObjectId('69243e8cf03ba3bdcdda286f'), attended: true,  taskSubmitted: false, date: ISODate("2020-10-15") },
+  { userId: ObjectId('69243dc7f03ba3bdcdda286a'), topicId: ObjectId('69243e8cf03ba3bdcdda286f'), attended: false, taskSubmitted: false, date: ISODate("2020-10-16") }
+]);
+
+Output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69243f85f03ba3bdcdda2873'),
+    '1': ObjectId('69243f85f03ba3bdcdda2874'),
+    '2': ObjectId('69243f85f03ba3bdcdda2875'),
+    '3': ObjectId('69243f85f03ba3bdcdda2876')
+  }
+}
+
+//codekata insert
+db.codekata.insertMany([
+  { userId: ObjectId('69243dc7f03ba3bdcdda2867'), problemsSolved: 98 },
+  { userId: ObjectId('69243dc7f03ba3bdcdda2868'), problemsSolved: 40 },
+  { userId: ObjectId('69243dc7f03ba3bdcdda2869'), problemsSolved: 60 }
+]);
+
+Output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69243fdbf03ba3bdcdda2877'),
+    '1': ObjectId('69243fdbf03ba3bdcdda2878'),
+    '2': ObjectId('69243fdbf03ba3bdcdda2879')
+  }
+}
+
+//drives insert
+db.company_drives.insertMany([
+  { userId: ObjectId('69243dc7f03ba3bdcdda2867'), driveDate: ISODate("2020-10-16"), companyName: "CompanyA" },
+  { userId: ObjectId('69243dc7f03ba3bdcdda2868'), driveDate: ISODate("2020-10-20"), companyName: "CompanyB" },
+  { userId: ObjectId('69243dc7f03ba3bdcdda2869'), driveDate: ISODate("2020-11-01"), companyName: "CompanyC" },
+]);
+
+Output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69244057f03ba3bdcdda287a'),
+    '1': ObjectId('69244057f03ba3bdcdda287b'),
+    '2': ObjectId('69244057f03ba3bdcdda287c')
+  }
+}
