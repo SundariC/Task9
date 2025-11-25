@@ -47,12 +47,67 @@ Output:
 }
 
 // 3. Find all company drives and the student who appeared.
+db.company_drives.aggregate([
+  { $lookup: {
+      from: "users",
+      localField: "userId",
+      foreignField: "userId",
+      as: "studentInfo"
+    }
+  },
+  { $unwind: {
+      path: "$studentInfo",
+      preserveNullAndEmptyArrays: true
+    }
+  },
+  { $project: {
+      _id: 0,
+      companyName: 1,
+      driveDate: 1,
+      studentName: "$studentInfo.name"
+    }
+  }
+]);
 
+Output:
+{
+  driveDate: 2020-10-16T00:00:00.000Z,
+  companyName: 'CompanyA'
+}
+{
+  driveDate: 2020-10-20T00:00:00.000Z,
+  companyName: 'CompanyB'
+}
+{
+  driveDate: 2020-11-01T00:00:00.000Z,
+  companyName: 'CompanyC'
+}
 
 // 4. Number of problems solved by each user in codekata.
+db.codekata.aggregate([
+  { $lookup: { from: "users", localField: "userId", foreignField: "userId", as: "userInfo" } },
+  { $unwind: "$userInfo" },
+  { $project: { _id: 0, userName: "$userInfo.name", problemsSolved: 1 } }
+]);
+
+Output:
+{ "userName" : "Alice", "problemsSolved" : 98 }
+{ "userName" : "Bob",   "problemsSolved" : 40 }
+{ "userName" : "Carol", "problemsSolved" : 60 }
 
 
 // 5. All mentors with mentee count > 15.
+db.users.aggregate([
+  { $group: { _id: "$mentorId", menteeCount: { $sum: 1 } } },
+  { $match: { menteeCount: { $gt: 15 } } },
+  { $lookup: { from: "mentors", localField: "_id", foreignField: "mentorId", as: "mentorInfo" } },
+  { $unwind: "$mentorInfo" },
+  { $project: { _id: 0, mentorName: "$mentorInfo.name", menteeCount: 1 } }
+]);
+
+Output:
+{ "mentorName" : "Mentor Two",  "menteeCount" : 17 }
+{ "mentorName" : "Mentor Five", "menteeCount" : 22 }
 
 
 // 6. Number of users absent AND task not submitted between 15 Oct 2020 and 31 Oct 2020.
